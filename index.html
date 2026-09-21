@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cash-Flow — Salary &amp; Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- Phase 2: Chart.js  |  Phase 3: jsPDF  (both loaded from CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Cash-Flow</h1>
+      <p>Salary in, expenses out, and what is actually left.</p>
+    </div>
+    <div style="width:150px">
+      <label for="currency">Show amounts in</label>
+      <select id="currency">
+        <option value="INR">₹ INR</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- HERO: remaining balance -->
+  <section class="ledger">
+    <div class="balance-caption">Remaining balance</div>
+    <div class="balance-figure" id="balanceFigure">₹0</div>
+    <div class="meter"><span id="meterFill"></span></div>
+    <div class="split">
+      <div>Total salary <b id="salaryOut">₹0</b></div>
+      <div style="text-align:right">Total expenses <b id="expensesOut">₹0</b></div>
+    </div>
+    <div class="alert" id="alertBanner">Careful — less than 10% of your salary is left this month.</div>
+  </section>
+
+  <div class="cols">
+    <!-- LEFT: inputs + list -->
+    <div class="card">
+      <h2>Set your salary</h2>
+      <form id="salaryForm">
+        <div class="row">
+          <div class="field" style="margin:0">
+            <label for="salaryInput">Total salary (₹)</label>
+            <input type="number" id="salaryInput" placeholder="50000" step="0.01" />
+          </div>
+          <div style="display:flex; align-items:flex-end">
+            <button type="submit" style="width:100%">Save salary</button>
+          </div>
+        </div>
+        <p class="error" id="salaryError"></p>
+      </form>
+
+      <hr class="rule" />
+
+      <h2>Add an expense</h2>
+      <form id="expenseForm">
+        <div class="field">
+          <label for="expName">What did you spend on?</label>
+          <input type="text" id="expName" placeholder="Rent, groceries, recharge…" />
+        </div>
+        <div class="row">
+          <div class="field" style="margin:0">
+            <label for="expAmount">Amount (₹)</label>
+            <input type="number" id="expAmount" placeholder="1200" step="0.01" />
+          </div>
+          <div style="display:flex; align-items:flex-end">
+            <button type="submit" style="width:100%">Add expense</button>
+          </div>
+        </div>
+        <p class="error" id="expenseError"></p>
+      </form>
+
+      <hr class="rule" />
+
+      <h2>Your expenses</h2>
+      <ul class="expenses" id="expenseList"></ul>
+      <p class="empty" id="emptyNote">Nothing logged yet. Add your first expense above.</p>
+
+      <div class="actions">
+        <button class="ghost" id="downloadBtn">Download report</button>
+        <button class="ghost" id="resetBtn">Clear all data</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: chart -->
+    <div class="card">
+      <h2>Where the salary went</h2>
+      <canvas id="pieChart" height="260"></canvas>
+      <p class="note" id="chartNote">Add a salary and some expenses to see the split.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
